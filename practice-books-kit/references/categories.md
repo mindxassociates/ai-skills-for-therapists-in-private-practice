@@ -71,8 +71,7 @@ ambiguous, flag it in the monthly report instead of guessing.
 **Expenses**
 
 - Psychology Today (and similar directory) profile fees → **Advertising**.
-- EHR/practice software subscriptions (e.g., Sessions Health,
-  SimplePractice), Google Workspace, e-fax services, password manager,
+- EHR/practice software subscriptions (e.g., SimplePractice), Google Workspace, e-fax services, password manager,
   corporate filing/registered-agent services, practice phone/internet
   tools → **Office Expenses**.
 - Restaurants, coffee, and food with a business purpose → **Meals**.
