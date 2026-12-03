@@ -1,0 +1,11 @@
+name: google_business_profile_kit
+title: Google Business Profile Kit
+description: "Optimize a therapy practice's Google Business Profile so the practice gets found on Google Search and Maps: audit-first read-only baseline (name, categories, description, links, hours, service areas, services with a description for every service, attributes, photos, posts, reviews, Performance branded-vs-discovery terms), service-area rules for telehealth-only and home-based practices (address hidden, one profile, never publish a home address), hours discipline with a full year of special hours, the 20-slot service-area budget, honest identity and language attributes, fresh copyright-clean photos, weekly What's New posts, Products under a hard varies-pricing rule (never a flat price for a price that varies), review replies that never confirm a reviewer was a client and are always owner-approved, and Google's 'Post on your behalf' permission turned off — with every edit verified by CURRENT vs PENDING read-back and a public-panel re-check. For solo and group therapy practices, in-person, hybrid, and telehealth-only. Use when a colleague wants to set up, audit, fix, or maintain a Google Business Profile."
+category: "Work and knowledge"
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
