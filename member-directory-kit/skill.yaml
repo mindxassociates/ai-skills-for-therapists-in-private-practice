@@ -1,0 +1,11 @@
+name: member_directory_kit
+title: Member Directory Kit
+description: "Build a full member directory you own — a Brilliant Directories-style directory without the directory platform — with a static public site on Astro + Cloudflare Pages (fast, indexable profile and landing pages on your own domain) generated from a Google Sheet, and a Google Apps Script member portal on the same sheet for member login, self-editing, applications, credential verification, member article posting and admin moderation. Covers custom fields and taxonomies, search and filters, featured/verified badges, bilingual listings, member-authored articles with author pages and editorial moderation, contact leads, optional reviews, eligibility gates for a defined credential-and-language niche, and an honest scale/SEO comparison. Includes a complete worked example: a directory of EMDR-certified Chinese-speaking therapists. For solo and group therapy practices and colleague communities, in-person, hybrid, and telehealth-only. Use when a colleague wants to create, rebuild, or migrate a therapist directory with member login and heavy customization without a monthly directory-platform fee."
+category: "Work and knowledge"
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
