@@ -55,7 +55,14 @@ what to decide — it never supplies someone else's values.
   critical hit. Also flag uses like `history.<member>` that are not
   real History API members.
 - A served-HTML string check is **not** verification for an
-  interactive app. After deploying a gate or picker change,
+  interactive app.
+  Treat the AST-based global-collision scan as a **pre-deploy gate**,
+  not a suggestion: the deploy does not proceed with a critical hit
+  open. The scan parses each staged HTML file's script blocks (after
+  stripping any server-side scriptlets) and flags top-level
+  declarations that shadow a browser global, uses of
+  `history.<member>` that are not real History API members, and
+  shadowing of callable built-ins. After deploying a gate or picker change,
   click-test it in a real browser (field enables, list opens, typing
   filters, selection lands) before calling the deploy done. Some
   browser behaviors — native drag interference is another example —
@@ -215,6 +222,43 @@ what to decide — it never supplies someone else's values.
   timezone first, and verify with a timed probe — write a stamp for
   "now," read it back, and confirm the displayed time matches.
 
+## 12. Test suites are timezone-sensitive — and jsdom has blind spots
+
+- **Run date-fixture test suites under the practice's timezone, not
+  the shell's default.** Harnesses whose fixtures straddle a day
+  boundary fail spuriously under UTC: a red suite under UTC is **not**
+  evidence of a regression, and a green one is not evidence either.
+  Set the harness clock (for example `TZ=<practice timezone>`) to
+  match production before judging any result.
+- **jsdom is blind to native-drag interference.** A pointer-drag
+  feature can pass every simulated-DOM test and still be dead in a
+  real browser, because the simulator has no native drag engine (a
+  press on a link fires native drag behaviour that cancels the
+  pointer drag). For drag/gesture work, reproduce in a real browser.
+- **Served-HTML string checks do not verify interactive behaviour.**
+  Grepping the served page for markers proves the page loaded, not
+  that a picker opens, a gate unlocks, or a drag works. Click-test
+  pickers, gates and gestures in a real browser after deploy (see
+  also section 2 and the closing note).
+
+## 13. Mutate sheet records by ID, and serialize first-folder creation
+
+- **Sheet record mutations:** before any positional update, delete,
+  or cell edit aimed at a specific record in a sheet-backed table,
+  assert the record's **stable ID in the target row immediately
+  before the write**, and read the record back afterwards. Row
+  numbers remembered from an earlier read are stale by default. The
+  full protocol — delete snapshots, re-deriving rows after
+  structural shifts, neighbour checks, restore-on-error — is the
+  **Sheet Record Mutation Guard Kit** in this repository; follow it
+  for every sheet-backed app.
+- **First-folder-creation race:** code that creates a Drive folder on
+  first use (a chart folder, an uploads folder) must serialize the
+  creation with a script lock, **re-read the stored folder ID inside
+  the lock**, and create only if it is still blank. Without this, two
+  near-simultaneous first calls each create a folder and the records
+  split silently across duplicates.
+
 ## Pre-deploy sweep (last five minutes)
 
 - [ ] Manifest declares every scope the code uses — full spreadsheets
@@ -241,7 +285,14 @@ what to decide — it never supplies someone else's values.
       passes its known-answer test; null-safe number handling in
       place.
 - [ ] Every workbook's timezone is set to the practice timezone and
-      probe-verified.
+      probe-verified; date-fixture harnesses run under the practice
+      timezone, not UTC.
+- [ ] Sheet writes assert the record's stable ID in the target row
+      immediately before writing (Sheet Record Mutation Guard
+      protocol); first-folder creation is lock-serialized with the
+      stored ID re-read inside the lock.
+- [ ] Interactive behaviour click-tested in a real browser (picker,
+      gate, drag) — not inferred from served-HTML strings or jsdom.
 - [ ] Users with the app already open have been told to close and
       reopen the tab.
 

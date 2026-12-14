@@ -31,3 +31,18 @@ The daily working list, across leads:
 - **Needs attention:** awaiting-outcome count, stalled intakes, follow-ups overdue — the exceptions, not the whole board.
 - **Data quality:** likely-duplicate pairs (same email, or same name+phone) with a merge action (survivor keeps its Lead ID; the loser's Activity is preserved on the survivor; the loser leaves through the soft-delete path).
 - **Sync health:** recent Sync Log rows — which feeds wrote, matched, held forward-only, or failed — with **no personal data** in the panel.
+
+## Today view and everyday UX
+
+- **Today** is the working view: follow-ups due, awaiting outcomes, and stalled intakes in **collapsible sections**, with an **urgent-only toggle** that hides everything except overdue / due-today items.
+- **Global search lives in the header on every view** — board, Agenda, Today, dashboard — not just on the board.
+- A **refresh button plus an "updated" timestamp** sits in the header, and the view **refreshes when the user returns to the tab**, so a board left open all day never silently goes stale.
+- **Stage and EHR-status fields auto-save on change.** Other fields keep explicit save with **unsaved-changes protection** (leaving with unsaved edits prompts instead of discarding).
+- **Suggestions inbox:** proposals from the daily sweep (exit stages, reassignments, archives) and flagged items appear here for one-click accept / dismiss — they are never applied behind the scenes (see `ingest-and-sync.md`).
+
+## Pipeline hygiene rules
+
+- Automatic next-steps are **transition-only**: a stage change proposes the next step once; re-entering or re-viewing the same stage does not re-propose it.
+- Entering an **exit stage clears the due date** — an exited lead must never surface as overdue.
+- A lead's **Clear flag** closes the loop for outcomes that have already been messaged about, so they stop appearing in attention lists.
+- Duplicate detection matches names in **any order** (first-last vs last-first), alongside the email/phone checks in Data Quality.

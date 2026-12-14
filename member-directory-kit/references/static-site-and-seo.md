@@ -27,7 +27,7 @@
 - Per-page `<title>`/description from templates + member fields; canonical URLs; `sitemap.xml` generated from actual pages with the profile/article counts reconciled in the build log; `robots.txt` allowing all, pointing at the sitemap.
 - Images: member photos resized/compressed at build (or served from a fixed-size transform), width/height set, lazy-loaded below the fold; initials fallback generated for missing photos.
 - No client-side framework for content pages — Astro ships HTML; JavaScript only for browse filters and the lead form. Target: profile pages usable with JS disabled.
-- Analytics: Cloudflare Web Analytics (privacy-light, no cookie banner) is enough for the quarterly article/member report.
+- Trackers: **none by default** — no analytics, pixels, or session replay (see `security-and-privacy.md`). If the owner later wants analytics, it goes in only behind consent gating, with the privacy policy updated in the same change.
 
 ## Lead form on a static site
 

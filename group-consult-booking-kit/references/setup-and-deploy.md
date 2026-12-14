@@ -82,8 +82,9 @@ project).
 2. Provider opens **Manage Availability** and submits real weekly
    consult hours (with their time zone), or the admin enters hours
    for them in Consult Admin.
-3. Admin runs `checkSetup()`: the provider's line must show
-   `accessRole=writer` (or owner), `freebusy=OK`, ≥1 hours block,
+3. Admin runs `checkSetup()`: the provider's line must show a
+   writable `accessRole` (`writer`, owner, or changes-allowed-
+   without-private-access), `freebusy=OK`, ≥1 hours block,
    correct zone. Fix the flagged item — not the booking app — if not.
 4. Repeat until every go-live provider is clean. Providers with no
    hours or no connection simply don't appear to clients; nobody is

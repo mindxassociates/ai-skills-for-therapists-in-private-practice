@@ -47,3 +47,7 @@ The CRM deliberately does **not** live inside a provider home page, a task board
 - Its data has its own sensitivity and retention shape; a separate workbook keeps the sharing boundary clean.
 - Its feeds are small hooks in the *other* systems — each system stays the authority for its own event (booking owns bookings; the CRM owns the person-pipeline).
 - Follow-ups belong to the lead, so they survive staff and tool changes; a task app would scatter them.
+
+## The daily sweep and the Suggestions inbox
+
+A daily time-driven trigger runs the sweep in `ingest-and-sync.md` (Feed 5): inbox + sent mail since a stored watermark (24-hour overlap) plus booking/next-step reconciliation. Low-risk, clear-evidence updates are applied with an Activity row and a read-back; risky moves become rows in a **Suggestions** tab (Lead ID, proposed change, evidence summary, status: Pending / Accepted / Dismissed) that the app renders as a Suggestions inbox. The sweep's watermark lives in a small state tab alongside the Sync Log. All sweep writes assert the Lead ID in the target row before writing (Sheet Record Mutation Guard protocol) — a sweep that writes by row position will eventually update the wrong lead.

@@ -151,9 +151,11 @@ Step 5 wording changes.
 - `syncProvidersFromRoster()` — per architecture; preserves
   CalendarID/TimeZone/Active/Notes.
 - `checkSetup()` — the go-live audit: per provider, calendar access
-  role for the practice account (must be `writer` or `owner` —
-  free/busy-only sharing can display times but every booking will
-  fail, and the report must say so), free/busy probe, weekly-hours
+  role for the practice account (must be a writable role — `writer`,
+  `owner`, or a changes-allowed-without-private-access role; see
+  **Calendar writability** below. Free/busy-only sharing can display
+  times but every booking will fail, and the report must say so),
+  free/busy probe, weekly-hours
   block count + source, effective time zone + source, consult caps
   and buffers. No provider goes live until their line is clean.
 - `setupTriggers()` — 5-minute sweep, daily roster sync, daily
@@ -174,3 +176,23 @@ free/busy call for all eligible providers**, slots capped (e.g. 120
 per provider). Workspace mail quota (~1,500/day) is far above consult
 volume for any realistic group. Lock + throttles are the only
 background machinery.
+
+## External-booking health check (detector rules)
+
+If the build includes a sweep that looks for consults booked through an external platform (marketplace, directory, or similar) on providers' own calendars, apply these rules exactly:
+
+- Never flag an event merely because its **title names the platform**. A platform name is not a first-session signal.
+- Flag only when the title/description carries explicit first-session language: *first*, *initial*, *intake*, or *new-client* session/appointment.
+- Never flag a **recurring** event.
+- Suppress a same-title + same-time-of-day event appearing on **2+ distinct dates** — that is a recurring caseload series, not a run of first bookings.
+- Document the trade-off next to the detector: a genuine first booking titled only with the platform name **will be missed**. That miss is the accepted cost of not false-flagging a provider's regular caseload.
+
+## Calendar writability (checkSetup)
+
+- A role that permits making changes to events without private-event access (`writerWithoutPrivateAccess`) counts as **writable** — bookings will succeed.
+- Only `reader` (read-only) and free/busy-only roles prove a calendar non-writable.
+- Booking hides a provider **only** on a positively non-writable destination calendar. A blank or unknown role never blocks the provider; log it and keep them bookable.
+
+## Practice holidays
+
+The booking engine blocks the practice's holiday list (federal holidays plus practice-chosen holidays) for every provider by default. Date-specific hours set by a provider for a holiday reopen that day for that provider only; the auto-block stays for everyone else.

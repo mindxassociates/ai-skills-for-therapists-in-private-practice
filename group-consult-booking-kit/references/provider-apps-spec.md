@@ -106,3 +106,7 @@ the practice's other provider tools look like — one shared header/
 brand bar copied verbatim across the fleet, not improvised per app).
 The public booking page's flat website style does *not* belong here,
 and this portal style does not belong on the public page.
+
+## Availability must merge all busy calendars
+
+The open-slots panel (and any availability display in these apps) computes free time from the provider's **main calendar plus every secondary/busy calendar** listed on their record — never the main calendar alone. A main-calendar-only panel overstates openings whenever the provider keeps consults, another job, or a second practice on a separate calendar. If a provider reports the panel showing slots their calendar says are busy, check the **live booking page** (which merges all calendars) before diagnosing a booking bug.

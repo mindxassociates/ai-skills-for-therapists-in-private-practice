@@ -176,6 +176,67 @@ Rules:
   and diff it against the source file. Keep the page hidden until
   that diff passes.
 
+## Platform traps (learned the expensive way)
+
+- **Page-body `<style>` blocks are stripped on save.** The saved body
+  starts at the first real element; any `<style>` block pasted into
+  the body is gone. All page styling lives in the page's **Page-Level
+  CSS field**. After saving, verify buttons and modules render
+  *styled* on the live page — unstyled output usually means the CSS
+  never made it into that field.
+- **"Full-page embed" is a page type, not a tile size.** A normal
+  page's Insert → Embed always creates a bounded tile inside a
+  section, however far you stretch it. A true full-page app page is
+  created via **Pages → Add (+) → "Full page embed"**, where the
+  embed *is* the page. Converting an existing normal page means
+  replacing it: create the full-page-embed page, move subpages under
+  it, delete the old page, then set the custom path.
+- **A bilingual toggle is a site-wide exact-match dictionary, not
+  per-page language blocks.** If your site translates through a
+  footer-script dictionary, page bodies stay in the source language
+  and the toggle looks each text node up by **exact match**. An
+  untranslated string almost always means the dictionary key does not
+  match the page's actual text node exactly — a straight vs curly
+  apostrophe, a missing comma, a leading dash, or a trailing space
+  (the toggle trims nodes before lookup, so a key with a trailing
+  space can **never** match). Fix = add the corrected key to the
+  dictionary. Never edit the source-language body to fix a
+  translation gap.
+- **Member-form saves in a non-English UI mode corrupt free-text
+  data.** With a translation toggle active, the form displays
+  translated values — and saving stores the *translation* as the
+  member's actual data. Do every member-data edit in **English mode
+  only**, and verify the mode on the form before saving.
+- **Job-post "Yearly Salary" is numeric-only and drives a banner.**
+  A stored `0` renders as the literal word **"Unpaid"**; an empty
+  stored value renders blank. The trap: the editor **displays 0.00
+  for an empty value**, so any save re-submits 0.00 and revives
+  "Unpaid". After *any* edit to a job post whose salary must stay
+  blank, re-clear the field and re-save before finishing. Pay wording
+  belongs in the post body, never in the salary field.
+- **Stored body source uses HTML entities and multi-line rows.**
+  Text pasted with an em dash or a curly apostrophe is stored as
+  `&mdash;` / `&rsquo;` (older pages may use `&#39;`), and table rows
+  are split across lines (`<tr>` and each `<td>` on separate lines).
+  Find & Replace strings copied from the *rendered* page therefore
+  return "No matches". Build find strings from the **stored
+  source**: short segments free of dashes and apostrophes, entity
+  forms where unavoidable, and target a unique single cell (e.g.
+  `<td>Jane Doe</td>`) instead of a whole row.
+- **HEAD-tags script injection is unreliable for visible furniture.**
+  An inline HEAD script that injects a DOM element may simply never
+  produce it, even when a `<style>` block from the same field applies
+  and other HEAD scripts demonstrably run. For anything the visitor
+  must *see* (a language pill, a banner), put **static HTML in the
+  page body**; keep any HEAD script only as a guarded no-op fallback.
+- **Some editors on the same form have no Code View button.** One
+  field's editor may offer Code View while a sibling field's editor
+  (for example a Fees editor) does not, so markup wrapping cannot be
+  pasted there at all. Plan a **display-only** script/CSS workaround
+  that tags and restyles the stored content at render time, leaving
+  the stored data untouched — rather than pasting markup that cannot
+  be entered.
+
 ## Monthly sweep
 
 Once a month, re-fetch every live directory page and re-check:
@@ -201,3 +262,18 @@ found and fixed.
 6. Second editor dead end = declare the route broken and hand over a
    packet. Do not retry your way out.
 7. No page is "done" on a worker's say-so — only on named live checks.
+
+8. Page styling lives in the Page-Level CSS field — body `<style>`
+   blocks are stripped on save; verify styling live.
+9. Full-page embed is a page type (Add page → Full page embed), never
+   a stretched tile.
+10. Translation gaps are dictionary-key mismatches: fix the site-wide
+    dictionary, never the source-language body.
+11. Member-data edits happen in English UI mode only — a translated
+    mode stores translations as data.
+12. A blank job-post salary must be re-cleared and re-saved after any
+    edit, or the editor's displayed 0.00 revives "Unpaid".
+13. Find & Replace strings come from the stored source (entities,
+    single-cell targets), never from the rendered page.
+14. Visible page furniture is static body HTML; HEAD-script DOM
+    injection is only a guarded fallback.

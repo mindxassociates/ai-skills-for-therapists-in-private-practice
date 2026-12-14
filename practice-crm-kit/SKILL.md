@@ -39,6 +39,19 @@ It exists because the gap between "inquired" and "started" is where practices lo
 7. **Sync/ingest logs carry no personal data** — timestamps, source, event, lead ID, result. Never names, emails, or message bodies. (The lead row itself holds the contact data; the log doesn't need to.)
 8. **Ingest is rule-based and body-free.** Directory-inquiry and answering-service emails become leads from their structured fields (sender, subject, known form fields). Message bodies are not copied into the CRM. Inquiry types that aren't leads (e.g. supervision-seeking from clinicians, if your practice excludes them) create nothing.
 
+## The daily sweep — automatic lead updates, tightly fenced
+
+A scheduled **daily sweep** keeps the board honest without making anyone work the app: it reads the practice **inbox and sent mail since a stored watermark** (re-reading with a **24-hour overlap** so nothing at the boundary is missed), plus a reconciliation pass against booking and next-step state. It then splits what it found into two piles:
+
+- **Auto-apply — only clear-evidence, low-risk updates:** the last-contact date (from **personal outreach only** — never from a bulk or system send), a next action and its due date, concise notes, and **forward** stage moves. Every applied change writes an **Activity-log row** and is verified by **reading the lead back**.
+- **Never auto-apply:** exit stages, reassignments, and archives are filed as **proposals in a Suggestions inbox** for a human to accept or dismiss. Merges, deletes, identity corrections, and anything ambiguous are **flagged**, never applied.
+
+**Reporting rule:** the sweep reports **only** when a lead changed, a proposal was filed, or an item was flagged. There is no all-clear / nothing-changed report — silence means nothing needed anyone.
+
+**Mutation safety:** a sweep (or any code) never writes a CRM row by offset or position. Assert the row's stable Lead ID immediately before writing and read back after — see the **Sheet Record Mutation Guard Kit** in this repository.
+
+**Pipeline hygiene the sweep and the board share:** automatic next-steps are **transition-only** (proposed when a stage changes, not re-proposed on every view); entering an **exit stage clears the due date**; a **Clear flag** on a lead closes the loop for outcomes already messaged about; duplicate detection matches names in **any order** (first-last vs last-first is the same person until proven otherwise).
+
 ## Build order
 
 1. Workbook per `references/data-model.md`, with self-healing header setup in code.

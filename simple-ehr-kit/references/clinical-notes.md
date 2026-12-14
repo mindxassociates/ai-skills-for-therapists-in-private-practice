@@ -28,3 +28,19 @@ Model a treatment plan as just another template (goals, objectives, review date)
 
 - Not a prescribing, lab, or orders system.
 - Not shared with the client by default. If a practice chooses to release a note or summary to the portal, that is an explicit per-document provider action, audit-logged — never an automatic portal feed.
+
+## Treatment plan in the note editor
+
+When a provider drafts a note, show the client's **published** treatment plan — version, goals, objectives, interventions, and frequency — in a reference panel beside the editor, with a **copy button per section** so text can be pulled into the note deliberately. The panel appears only for draft notes and only when a published plan exists. The plan lookup is **failure-isolated**: if it fails, the panel shows nothing (or a quiet unavailable note) and the note itself still loads and saves — a failing plan lookup must never sink the note load. Load it as its own section of the screen bundle, per the bundle rule in `SKILL.md`.
+
+## Co-sign send-back
+
+Where notes are co-signed or supervised: a reviewer can **send a draft back** to its author, and a comment is **required** to do so. A sent-back draft leaves every other signer's queue and does not return until the author saves or signs it again — otherwise reviewers keep re-reading a draft the author has not yet fixed.
+
+## Supervision rollup
+
+An admin-only report, per provider over a chosen period: completed sessions, clinical hours, and signed-note count. Providers never see another provider's rollup.
+
+## Outcome measures in the chart
+
+Clinician-entered PHQ-9 / GAD-7 scores display as latest-vs-previous change with a sparkline trend. Client-completed measures (from the portal) appear in the same trend with a distinct client-completed marker and their `Source` preserved — never merge the two sources into one unlabelled line.

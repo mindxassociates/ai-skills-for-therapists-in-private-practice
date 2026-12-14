@@ -57,6 +57,13 @@ identities throughout; delete test rows/events afterwards.
       `checkSetup()` reports the new zone with source "Manage
       Availability."
 
+- [ ] **Availability merge:** a busy event on a provider's *secondary*
+      calendar removes the slot in the panel and on the booking page;
+      a panel reading only the main calendar would still show it.
+- [ ] **Holiday block:** a practice holiday offers no slots; a
+      provider who sets date-specific hours for that holiday gets
+      slots, colleagues do not.
+
 ## C. Booking
 
 - [ ] Complete a booking → confirmation shows provider, date/time in
@@ -169,3 +176,9 @@ identities throughout; delete test rows/events afterwards.
 - [ ] Test events/rows deleted (AuditLog test entries noted as tests).
 - [ ] Settings restored (buffer, cutoffs, attempt limits, test caps).
 - [ ] Old per-provider booking links still live until cutover.
+
+## K. Health-check detector and writability
+
+- [ ] An event titled only with an external platform's name is **not** flagged; the same event with "initial" / "first" / "intake" / "new-client" wording **is**.
+- [ ] A recurring event with first-session wording is not flagged; the same title at the same time of day on 2+ distinct dates is suppressed as a caseload series.
+- [ ] A destination calendar shared with a changes-allowed, no-private-access role books successfully; a read-only or free/busy-only calendar hides the provider; a blank/unknown role leaves the provider bookable.

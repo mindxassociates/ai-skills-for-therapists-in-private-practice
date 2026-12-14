@@ -1,0 +1,10 @@
+name: sheet_record_mutation_guard_kit
+title: Sheet Record Mutation Guard Kit
+description: A safety protocol for updating or deleting one record in a sheet-backed table without touching the wrong row — assert the record's stable ID in the target row immediately before every positional update, delete, or cell edit; snapshot the full row before a delete; re-derive row numbers after any insert/delete shifts rows (updates first, deletes last); verify by reading the record back by ID plus one neighbour; restore a wrongly touched record field-by-field from the pre-write capture before redoing; and report record ID + fields changed, never just a row number. Prefer the app's own ID-based record operation when one exists. Use when a colleague's agent or scripts write to Google Sheets or sheet-backed apps.
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

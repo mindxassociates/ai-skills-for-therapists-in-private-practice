@@ -45,3 +45,26 @@ Build the upsert logic **once** as a small canonical code block (matching, forwa
 ## Sync Log contract
 
 Every automatic write — success, weak match, forward-only hold, or failure — appends: timestamp, source system, event, key type used, Lead ID (or blank), result, one-line detail. **No names, emails, phones, or bodies.** If a write fails, the log row is the alert; check it in the admin Sync Health panel as part of a weekly rhythm.
+
+## Feed 5 — the daily sweep (inbox + sent, watermarked)
+
+Once a day, a scheduled sweep reads the practice inbox **and** sent mail since a stored watermark timestamp, re-reading with a **24-hour overlap**, and reconciles what it finds against booking / next-step state. It exists so leads updated by ordinary email work — not just by forms and hooks — stay current.
+
+**Auto-apply list (clear evidence only):**
+
+| Update | Evidence required |
+|---|---|
+| Last Contact date | A **personal** outreach email to/from that lead — bulk sends, newsletters and system mail never count |
+| Next Action + due date | Stated in the exchange or implied by the recorded outcome, per the practice's cadence |
+| Concise notes | A short factual summary of the exchange — never the message body copied in |
+| Stage move | **Forward only**, per the forward-only rule above |
+
+Each applied update writes an Activity row and is verified by reading the lead back by Lead ID.
+
+**Proposal / flag list (never auto-applied):** exit stages, provider reassignments and archives go to a **Suggestions inbox** as proposals a human accepts or dismisses. Merges, deletes, identity corrections and anything ambiguous are flagged for a human and left untouched.
+
+**Watermark discipline:** advance the watermark only after the run completes; the 24-hour overlap makes a re-read safe because every write is an upsert by Lead ID with a read-back.
+
+**Reporting:** report only changes, filed proposals, and flags. No all-clear message — a quiet sweep sends nothing.
+
+**Row safety:** every sweep write follows the Sheet Record Mutation Guard protocol — locate by Lead ID, assert the ID in the target row immediately before the positional write, read back after. Never write by remembered row number.

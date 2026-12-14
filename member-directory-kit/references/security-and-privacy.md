@@ -30,3 +30,7 @@
 - ChangeLog is append-only and admin-visible; it is the audit trail for who changed, approved or published what, and when.
 - On a member's exit, their private data (login email, evidence links) is removed on request; public-history facts (they were listed, articles they authored) follow the consent they signed.
 - Backups of the workbook are admin-account only; a backup shared for troubleshooting is shared redacted.
+
+## Trackers: ship tracker-free by default
+
+The directory ships **tracker-free by default**: no analytics, no advertising pixels, and no session-replay scripts. With essential cookies only, **no cookie banner is needed**, and the privacy policy says exactly that — essential cookies only, no analytics or pixels, nothing sold or shared for cross-context behavioural advertising. Do not add any tracker back without consent gating in front of it (the tracker loads only after an affirmative opt-in) and a matching privacy-policy update in the same change.

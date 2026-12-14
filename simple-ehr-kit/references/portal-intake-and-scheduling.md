@@ -26,3 +26,14 @@
 - Email only, from the practice's sender alias, sent by an hourly trigger sweep for appointments inside the reminder window that have `ReminderSentAt` empty.
 - Content is minimal: practice name, date/time **in the client's timezone, labelled**, and the portal link. No diagnosis, no note content, no invoice amounts in the reminder itself.
 - A sent reminder stamps the row, so a re-run never double-sends. If an appointment moves, `ReminderSentAt` clears and the new time gets its own reminder.
+
+## Recurring appointments and double-booking protection
+
+- Series creation (weekly / every 2 weeks, 2–26 occurrences, shared `SeriesID`) steps by local wall time in the appointment's timezone; see `data-model.md`. Each occurrence can be edited or cancelled on its own.
+- The create path checks for conflicts with the provider's existing appointments. On conflict it returns the conflicting times and writes nothing; an explicit create-anyway action is the only override. Internal/historical backfill imports opt out by not passing the check flag (series creation and every provider-facing UI create pass it).
+
+## Client-completed outcome measures
+
+- When enabled, the portal offers PHQ-9 and GAD-7 for the client to complete themselves. Scoring is server-side; the row is stored with `Source = Client` and the item responses (see `data-model.md`), and the chart trend marks client-completed points.
+- Validation is strict: each answer must be an integer 0–3 or its string form. Blanks, booleans, decimals, or out-of-range values reject the whole submission and write nothing.
+- A positive PHQ-9 item 9 appends a safety/risk flag row for the provider and returns the practice's existing crisis-resources copy. Only the recorder or an admin can delete a measure.

@@ -32,3 +32,13 @@
 
 - [ ] A consult whose time passes with no outcome appears in Awaiting Outcome; one tap records the outcome and clears the row.
 - [ ] An Intake Sent lead past the stalled window shows the stalled marker; recording contact clears it.
+
+## Daily sweep
+
+- [ ] Seed an inbox thread showing personal outreach to a lead → the sweep advances Last Contact, writes an Activity row, and the read-back matches. A bulk/system send to the same lead does **not** move Last Contact.
+- [ ] Seed evidence for an exit stage / reassignment / archive → a proposal appears in the Suggestions inbox and the lead itself is **unchanged** until a human accepts it.
+- [ ] A merge / delete / identity-correction candidate is flagged, never applied.
+- [ ] Run the sweep with nothing to change → **no report is sent** (no all-clear). Run it with one change → the report names exactly that change.
+- [ ] Kill a sweep run mid-way and re-run → the watermark overlap re-reads the boundary window and no lead is double-updated or double-reported.
+- [ ] Pipeline hygiene: entering an exit stage clears the due date; a stage re-entry does not re-propose a transition-only next step; a name in last-first order matches the first-last lead as a duplicate candidate.
+- [ ] UX: global search works from Today and the dashboard; returning to a stale tab refreshes it and updates the "updated" stamp; changing stage/EHR status saves without a Save click, while leaving a half-edited notes field prompts instead of discarding.

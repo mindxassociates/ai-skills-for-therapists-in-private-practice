@@ -248,6 +248,36 @@ page.
   served code after deploys, run the harness after changes, and
   report failures as failures with the actual state.
 
+- **External-booking / health-check detector — title alone is never
+  evidence.** A health check that scans providers' calendars for
+  consults booked through an external platform must **never flag an
+  event merely because its title names that platform** (a marketplace
+  or directory name in the title is not a first-session signal).
+  Require explicit first-session language — *first*, *initial*,
+  *intake*, or *new-client* session/appointment. **Never flag a
+  recurring event**, and suppress any same-title + same-time-of-day
+  event that appears on **2 or more distinct dates** as a recurring
+  caseload series. State the honest trade-off wherever this detector
+  is documented: a genuine first booking titled **only** with the
+  platform name will be missed.
+- **Calendar writability is proven, not assumed.** A sharing role
+  that allows making changes to events **without** private-event
+  access (for example `writerWithoutPrivateAccess`) **is writable**.
+  Only a read-only role or a free/busy-only role proves a calendar
+  non-writable. Hide a provider from booking **only** when their
+  destination calendar is *positively* non-writable; never block a
+  provider whose role is blank or unknown.
+- **Availability merges every busy calendar.** Any availability
+  display or slot computation reads the provider's main calendar
+  **plus** every secondary/busy calendar on their record. A panel
+  that reads only the main calendar overstates openings. When a
+  provider disputes what a panel shows, verify on the **live booking
+  page** before treating it as a booking bug.
+- **Practice holidays auto-block.** Booking is blocked on the
+  practice's holiday list (federal holidays plus any practice-chosen
+  holidays) by default. A provider who sets **date-specific hours**
+  for a holiday reopens that day for themselves only.
+
 ## Instructions for the agent building this (any platform)
 
 - Read this file and every reference before writing code. Where a
